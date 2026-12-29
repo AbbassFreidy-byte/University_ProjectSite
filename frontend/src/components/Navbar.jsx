@@ -6,7 +6,7 @@ const links = [
   { label: "Academics", href: "/#academics" },
   { label: "Admissions", href: "/#admissions" },
   { label: "Campus life", href: "/#campus-life" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
 ];
 
 function Logo() {

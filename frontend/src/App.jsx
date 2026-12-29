@@ -5,6 +5,7 @@ import ScrollToHash from "./components/ScrollToHash";
 import Home from "./pages/public/Home";
 import Login from "./pages/public/Login";
 import Signup from "./pages/public/Signup";
+import About from "./pages/public/About";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/about" element={<About />} />
         </Routes>
       </main>
       <Footer />
