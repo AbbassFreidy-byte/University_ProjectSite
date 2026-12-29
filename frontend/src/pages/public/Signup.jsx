@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import "../styles/Auth.css";
+import "./styles/Auth.css";
 
 export default function Signup() {
   const [message, setMessage] = useState("");
