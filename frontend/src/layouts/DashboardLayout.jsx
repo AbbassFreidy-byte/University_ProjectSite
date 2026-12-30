@@ -19,15 +19,47 @@ export default function DashboardLayout() {
 
   return (
     <div className="portal">
-      <nav className="portal__side" aria-label="Student">
-        {links.map(([to, label]) => (
-          <NavLink key={to} to={to} end>{label}</NavLink>
-        ))}
-        <button type="button" onClick={logout}>Log out</button>
+
+      <nav className="portal__side" aria-label="Student navigation">
+
+        <div className="portal__brand">
+          <span className="portal__brand-icon"></span>
+
+          <div>
+            <strong>University</strong>
+            <small> Student Portal</small>
+          </div>
+        </div>
+
+        <div className="portal__nav-links">
+          {links.map(([to, label]) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === "/student"}
+              className={({ isActive }) =>
+                `portal__nav-link ${isActive ? "active" : ""}`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="portal__logout"
+          onClick={logout}
+        >
+          Log out
+        </button>
+
       </nav>
-      <div className="portal__content">
+
+      <main className="portal__content">
         <Outlet />
-      </div>
+      </main>
+
     </div>
   );
 }

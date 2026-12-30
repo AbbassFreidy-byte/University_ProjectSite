@@ -1,26 +1,785 @@
-.portal { display: grid; grid-template-columns: 220px 1fr; min-height: 80vh; background: #101218; color: #fff; font-family: "Inter", system-ui, sans-serif; line-height: 1.5; }
-.portal *, .portal *::before, .portal *::after { box-sizing: border-box; }
-.portal__side { display: flex; flex-direction: column; gap: 4px; padding: 32px 16px; border-right: 1px solid #3a3d4a; }
-.portal__side a, .portal__side button { padding: 11px 14px; border: 0; background: none; color: #c5c8d6; font: 600 14px "Inter", system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
-.portal__side a.active { background: #2149df; color: #fff; }
-.portal__side button { margin-top: 24px; color: #f44955; }
-.portal__content { min-width: 0; padding: 40px; }
-.portal h1 { margin: 0 0 28px; font-size: 40px; font-weight: 800; letter-spacing: -0.04em; }
-.portal h2 { margin: 32px 0 12px; font-size: 20px; }
-.portal__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-.portal__card { padding: 20px; border: 1px solid #3a3d4a; border-top: 3px solid #2149df; }
-.portal__card h2 { margin: 0 0 8px; font-size: 18px; }
-.portal__card p { margin: 4px 0; color: #c5c8d6; font-size: 14px; }
-.portal__card strong { display: block; font-size: 28px; }
-.portal__card progress { width: 100%; margin-top: 10px; accent-color: #93a9ff; }
-.portal a { color: #93a9ff; }
-.portal__scroll { overflow-x: auto; }
-.portal table { width: 100%; border-collapse: collapse; }
-.portal th, .portal td { padding: 13px 12px; border-bottom: 1px solid #3a3d4a; text-align: left; white-space: nowrap; }
-.portal th { color: #93a9ff; font-size: 13px; }
+/* =====================================================
+   STUDENT PORTAL
+   Complete Dark Dashboard Design
+===================================================== */
+
+/* =====================
+   THEME
+===================== */
+
+.portal {
+  --bg-main: #0b1120;
+  --bg-sidebar: #111827;
+  --bg-card: #1e293b;
+  --bg-card-hover: #263449;
+  --bg-table-header: #273449;
+
+  --border-color: #334155;
+
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+
+  --text-main: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --danger: #fb7185;
+
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+
+  min-height: 100vh;
+
+  background: var(--bg-main);
+  color: var(--text-main);
+
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* =====================
+   RESET & TEXT COLORS
+===================== */
+
+.portal *,
+.portal *::before,
+.portal *::after {
+  box-sizing: border-box;
+}
+
+.portal h1,
+.portal h2,
+.portal h3,
+.portal h4,
+.portal h5,
+.portal h6 {
+  color: var(--text-main);
+}
+
+.portal p,
+.portal span,
+.portal label,
+.portal li,
+.portal td,
+.portal dt,
+.portal dd {
+  color: var(--text-secondary);
+}
+
+.portal strong,
+.portal b {
+  color: var(--text-main);
+}
+
+.portal small {
+  color: var(--text-muted);
+}
+
+.portal a {
+  color: #a5b4fc;
+  text-decoration: none;
+}
+
+.portal a:hover {
+  color: #c7d2fe;
+}
+
+/* =====================
+   SIDEBAR
+===================== */
+
+.portal__side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  padding: 30px 16px;
+
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+}
+
+/* NAVIGATION LINKS */
+
+.portal__side a,
+.portal__side button {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: var(--text-secondary);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-align: left;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* HOVER */
+
+.portal__side a:hover {
+  background: #1e293b;
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* ACTIVE LINK */
+
+.portal__side a.active {
+  background: linear-gradient(
+    135deg,
+    #4f46e5,
+    #6366f1
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+}
+
+/* LOGOUT */
+
+.portal__side button {
+  margin-top: auto;
+
+  color: var(--danger);
+
+  background: rgba(244, 63, 94, 0.06);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+}
+
+.portal__side button:hover {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fda4af;
+}
+
+/* =====================
+   MAIN CONTENT
+===================== */
+
+.portal__content {
+  min-width: 0;
+  width: 100%;
+
+  max-width: 1600px;
+
+  padding: 42px 48px;
+  margin: 0 auto;
+
+  color: var(--text-main);
+}
+
+/* =====================
+   PAGE HEADINGS
+===================== */
+
+.portal h1 {
+  margin: 0 0 30px;
+
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+
+  color: #ffffff;
+}
+
+.portal__content > h2 {
+  margin: 40px 0 18px;
+
+  padding-left: 14px;
+
+  border-left: 4px solid var(--primary);
+
+  font-size: 21px;
+  font-weight: 700;
+
+  color: #f1f5f9;
+}
+
+.portal h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* =====================
+   DASHBOARD GRID
+===================== */
+
+.portal__grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 240px), 1fr)
+  );
+
+  gap: 20px;
+
+  align-items: stretch;
+}
+
+/* =====================
+   CARDS
+===================== */
+
+.portal__card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 8px;
+  padding: 24px;
+
+  background: var(--bg-card);
+
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+
+  color: var(--text-main);
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* ACCENT LINE */
+
+.portal__card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 24px;
+  right: 24px;
+
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #38bdf8
+  );
+
+  border-radius: 0 0 4px 4px;
+}
+
+/* CARD HOVER */
+
+.portal__card:hover {
+  transform: translateY(-4px);
+
+  background: var(--bg-card-hover);
+
+  border-color: #475569;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* CARD TITLES */
+
+.portal__card h2 {
+  margin: 4px 0 8px;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  color: #ffffff;
+}
+
+/* CARD TEXT */
+
+.portal__card p {
+  margin: 4px 0;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  color: var(--text-secondary);
+
+  overflow-wrap: anywhere;
+}
+
+.portal__card > p:first-child {
+  color: #a5b4fc;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* IMPORTANT VALUES */
+
+.portal__card strong {
+  display: block;
+
+  margin: 8px 0;
+
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 800;
+
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+
+  color: #ffffff;
+
+  overflow-wrap: anywhere;
+}
+
+/* CARD LINKS */
+
+.portal__card a {
+  display: inline-flex;
+  align-items: center;
+
+  align-self: flex-start;
+
+  margin-top: auto;
+  padding-top: 10px;
+
+  color: #a5b4fc;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.portal__card a:hover {
+  color: #c7d2fe;
+  text-decoration: underline;
+}
+
+/* =====================
+   COURSE CARDS
+===================== */
+
+.portal__card:has(progress) {
+  min-height: 260px;
+}
+
+.portal__card:has(progress) h2 {
+  font-size: 20px;
+}
+
+.portal__card:has(progress) progress {
+  margin-top: auto;
+}
+
+.portal__card:has(progress) p:last-child {
+  color: #a5b4fc;
+  font-weight: 600;
+}
+
+/* =====================
+   PROGRESS BARS
+===================== */
+
+.portal progress {
+  display: block;
+
+  width: 100%;
+  height: 10px;
+
+  margin-top: 14px;
+
+  border: none;
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  accent-color: var(--primary);
+}
+
+.portal progress::-webkit-progress-bar {
+  background: #334155;
+  border-radius: 20px;
+}
+
+.portal progress::-webkit-progress-value {
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #38bdf8
+  );
+
+  border-radius: 20px;
+}
+
+.portal progress::-moz-progress-bar {
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #38bdf8
+  );
+
+  border-radius: 20px;
+}
+
+/* =====================
+   TABLE CONTAINER
+===================== */
+
+.portal__scroll {
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  background: var(--bg-card);
+
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* =====================
+   TABLES
+===================== */
+
+.portal table {
+  width: 100%;
+  border-collapse: collapse;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+}
+
+/* HEADER */
+
+.portal th {
+  padding: 17px 20px;
+
+  background: var(--bg-table-header);
+
+  color: #a5b4fc;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  text-align: left;
+  white-space: nowrap;
+
+  border-bottom: 1px solid #475569;
+}
+
+/* CELLS */
+
+.portal td {
+  padding: 17px 20px;
+
+  color: #e2e8f0;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  text-align: left;
+  white-space: nowrap;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* FIRST COLUMN */
+
+.portal td:first-child {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ROW HOVER */
+
+.portal tbody tr {
+  transition: background 0.2s ease;
+}
+
+.portal tbody tr:hover {
+  background: #29384e;
+}
+
+/* ALTERNATING ROWS */
+
+.portal tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.portal tbody tr:nth-child(even):hover {
+  background: #29384e;
+}
+
+/* LAST ROW */
+
+.portal tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =====================
+   FORM ELEMENTS
+===================== */
+
+.portal input,
+.portal select,
+.portal textarea {
+  width: 100%;
+
+  padding: 12px 14px;
+
+  background: #111827;
+
+  color: #f8fafc;
+
+  border: 1px solid #475569;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.portal input::placeholder,
+.portal textarea::placeholder {
+  color: #94a3b8;
+}
+
+.portal input:focus,
+.portal select:focus,
+.portal textarea:focus {
+  outline: none;
+  border-color: #818cf8;
+
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.portal option {
+  background: #111827;
+  color: #ffffff;
+}
+
+/* =====================
+   GENERAL BUTTONS
+===================== */
+
+.portal__content button {
+  padding: 11px 18px;
+
+  background: #4f46e5;
+  color: #ffffff;
+
+  border: 1px solid #6366f1;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.portal__content button:hover {
+  background: #6366f1;
+}
+
+.portal__content button:active {
+  transform: scale(0.98);
+}
+
+/* =====================
+   FOCUS ACCESSIBILITY
+===================== */
+
+.portal a:focus-visible,
+.portal button:focus-visible,
+.portal input:focus-visible,
+.portal select:focus-visible,
+.portal textarea:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+/* =====================
+   TABLET
+===================== */
+
+@media (max-width: 1024px) {
+
+  .portal {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .portal__content {
+    padding: 32px;
+  }
+
+  .portal__grid {
+    gap: 16px;
+  }
+
+  .portal__card {
+    padding: 20px;
+  }
+
+}
+
+/* =====================
+   MOBILE
+===================== */
+
 @media (max-width: 760px) {
-  .portal { display: block; }
-  .portal__side { flex-direction: row; overflow-x: auto; padding: 12px; border-right: 0; border-bottom: 1px solid #3a3d4a; white-space: nowrap; }
-  .portal__side button { margin-top: 0; }
-  .portal__content { padding: 28px 16px; }
+
+  .portal {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .portal__side {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px;
+
+    overflow-x: auto;
+
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+
+    white-space: nowrap;
+
+    scrollbar-width: thin;
+  }
+
+  .portal__side a,
+  .portal__side button {
+    width: auto;
+    min-height: 42px;
+
+    flex-shrink: 0;
+
+    padding: 10px 14px;
+
+    font-size: 13px;
+  }
+
+  .portal__side a:hover {
+    transform: none;
+  }
+
+  .portal__side button {
+    margin-top: 0;
+  }
+
+  .portal__content {
+    padding: 28px 20px;
+  }
+
+  .portal h1 {
+    margin-bottom: 24px;
+    font-size: 30px;
+  }
+
+  .portal__content > h2 {
+    margin-top: 32px;
+    font-size: 19px;
+  }
+
+  .portal__grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 220px), 1fr)
+    );
+
+    gap: 14px;
+  }
+
+  .portal__card {
+    padding: 20px;
+  }
+
+  .portal th,
+  .portal td {
+    padding: 14px 16px;
+  }
+
+}
+
+/* =====================
+   SMALL MOBILE
+===================== */
+
+@media (max-width: 480px) {
+
+  .portal__content {
+    padding: 24px 16px;
+  }
+
+  .portal h1 {
+    font-size: 26px;
+  }
+
+  .portal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portal__card {
+    padding: 18px;
+  }
+
+  .portal__card:has(progress) {
+    min-height: 230px;
+  }
+
+}
+
+/* =====================
+   REDUCED MOTION
+===================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .portal *,
+  .portal *::before,
+  .portal *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
 }

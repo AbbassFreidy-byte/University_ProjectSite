@@ -4,7 +4,6 @@ import "../../layouts/DashboardLayout.css";
 
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-// First class still to come this week, otherwise next week's first class
 function nextClass() {
   const now = new Date();
   const time = now.toTimeString().slice(0, 5);
@@ -29,23 +28,34 @@ export default function StudentDashboard() {
         <div className="portal__card"><p>GPA</p><strong>{gpa}</strong><Link to="/student/grades">View grades</Link></div>
       </div>
 
-      <h2>Upcoming deadlines</h2>
-      <div className="portal__scroll">
-        <table>
-          <tbody>
-            {deadlines.map(([code, task, date]) => (
-              <tr key={task}><td>{courseName(code)}</td><td>{task}</td><td>{date}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h2 className="portal__section-title">
+  Upcoming deadlines
+</h2>
 
-      <h2>Announcements</h2>
-      <div className="portal__grid">
-        {announcements.map(([title, text]) => (
-          <div className="portal__card" key={title}><h2>{title}</h2><p>{text}</p></div>
-        ))}
-      </div>
+<div className="portal__scroll portal__deadlines">
+  <table>
+    <tbody>
+      {deadlines.map(([code, task, date]) => (
+        <tr key={`${code}-${task}`}>
+          <td>{courseName(code)}</td>
+          <td>{task}</td>
+          <td>{date}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<h2 className="portal__section-title">Announcements</h2>
+
+<div className="portal__grid portal__announcements">
+  {announcements.map(([title, text]) => (
+    <div className="portal__card" key={title}>
+      <h2 className="portal__announcement-title">{title}</h2>
+      <p className="portal__announcement-text">{text}</p>
+    </div>
+  ))}
+</div>
     </>
   );
 }
