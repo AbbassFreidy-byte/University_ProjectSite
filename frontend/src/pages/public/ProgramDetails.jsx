@@ -1,51 +1,55 @@
 import { Link, useParams } from "react-router-dom";
-import { fields } from "../../data/programs";
-import "./styles/Pages.css";
+import "./styles/Programs.css";
+
+// sample text, replace with your real info
+const details = {
+  "computer-science": {
+    name: "Computer Science",
+    about: "Learn programming, databases and software design.",
+    courses: ["Programming I", "Data Structures", "Databases"],
+  },
+  "data-science": {
+    name: "Data Science",
+    about: "Learn how to study data and find useful answers.",
+    courses: ["Statistics", "Python", "Machine Learning"],
+  },
+  "civil-engineering": { name: "Civil Engineering", about: "Learn to design roads and buildings.", courses: ["Statics", "Materials"] },
+  "management": { name: "Management", about: "Learn to lead teams.", courses: ["Leadership", "Marketing"] },
+  "finance": { name: "Finance", about: "Learn about money.", courses: ["Accounting", "Economics"] },
+  "entrepreneurship": { name: "Entrepreneurship", about: "Learn to start a business.", courses: ["Business Planning", "Innovation"] },
+  "visual-communication": { name: "Visual Communication", about: "Learn to share ideas with design.", courses: ["Typography", "Graphic Design"] },
+  "languages": { name: "Languages", about: "Improve how you communicate.", courses: ["Linguistics", "Translation"] },
+  "media-studies": { name: "Media Studies", about: "Learn how media works.", courses: ["Journalism", "Digital Media"] },
+  "biology": { name: "Biology", about: "Study living things.", courses: ["Cell Biology", "Genetics"] },
+  "public-health": { name: "Public Health", about: "Help keep communities healthy.", courses: ["Epidemiology", "Health Policy"] },
+  "nutrition": { name: "Nutrition", about: "Learn about food and health.", courses: ["Human Nutrition", "Food Science"] },
+  "teaching": { name: "Teaching", about: "Learn to teach well.", courses: ["Teaching Methods", "Classroom Management"] },
+  "psychology": { name: "Psychology", about: "Study the mind and behavior.", courses: ["Intro to Psychology", "Child Development"] },
+  "social-research": { name: "Social Research", about: "Study how society works.", courses: ["Research Methods", "Statistics"] },
+};
 
 export default function ProgramDetails() {
   const { id } = useParams();
-  const field = fields.find((f) => f.programs.some((p) => p.id === id));
-  const program = field?.programs.find((p) => p.id === id);
-
-  if (!program) {
-    return (
-      <div className="page">
-        <div className="page__wrap">
-          <h1>Program not found</h1>
-          <Link to="/programs" className="page__button">See all programs</Link>
-        </div>
-      </div>
-    );
-  }
+  const program = details[id];
 
   return (
-    <div className="page">
-      <header className="page__head">
-        <div className="page__wrap">
-          <Link to="/programs">← All programs</Link>
+    <div className="programs">
+      <Link to="/programs" className="programs-back">Back to programs</Link>
+
+      {program ? (
+        <>
           <h1>{program.name}</h1>
           <p>{program.about}</p>
-        </div>
-      </header>
-
-      <div className="page__wrap">
-        <section className="page__row">
-          <h2>Courses you’ll take</h2>
-          <ul className="page__list">
+          <h2>Courses</h2>
+          <ul>
             {program.courses.map((course) => (
               <li key={course}>{course}</li>
             ))}
           </ul>
-        </section>
-        <section className="page__row">
-          <h2>Good to know</h2>
-          <ul className="page__list">
-            <li>Field: {field.name}</li>
-            <li>Teaching: lectures, practical work and projects</li>
-          </ul>
-        </section>
-        <Link to="/apply" className="page__button">How to apply</Link>
-      </div>
+        </>
+      ) : (
+        <h1>Details coming soon</h1>
+      )}
     </div>
   );
 }
