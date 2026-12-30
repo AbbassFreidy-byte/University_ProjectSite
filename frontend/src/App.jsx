@@ -17,6 +17,9 @@ import ManageApplications from "./pages/admin/ManageApplications";
 import ManageCourses from "./pages/admin/ManageCourses";
 import ManageUsers from "./pages/admin/ManageUsers";
 import { portalRoutes } from "./portalRoutes";
+
+import BackendTest from "./pages/public/Backendtest";
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -32,6 +35,7 @@ export default function App() {
           <Route path="/campus-life" element={<CampusLifePage />} />
           <Route path="/programs/:id" element={<ProgramDetails />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/backend-test" element={<BackendTest />} />
 {["apply", "funding", "undergraduate", "graduate", "transfer", "privacy", "accessibility"].map((p) => (
   <Route key={p} path={`/${p}`} element={<InfoPage key={p} page={p} />} />
 ))}
@@ -42,7 +46,6 @@ export default function App() {
   <Route path="users" element={<ManageUsers />} />
 </Route>
   {portalRoutes}
-
         </Routes>
       </main>
       <Footer />
