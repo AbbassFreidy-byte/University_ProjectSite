@@ -1,52 +1,40 @@
 import { Link } from "react-router-dom";
-import students from "../../assets/students.jpg";
-import "./styles/Pages.css";
+import "./styles/CampusLifePage.css";
 
 const sections = [
-  { id: "organizations", title: "Clubs & student organizations", items: [
-    ["Programming club", "Build projects and practice for coding contests."],
-    ["Sports teams", "Train and compete, whatever your level."],
-    ["Volunteering club", "Work with local groups on community projects."],
-  ] },
-  { id: "services", title: "Student support services", items: [
-    ["Academic advising", "Plan your courses and get help when you fall behind."],
-    ["Career center", "CV reviews, interview practice and internship advice."],
-    ["Library help", "Find sources and learn how to cite them."],
-  ] },
-  { id: "tours", title: "Plan a campus visit", items: [
-    ["Guided campus tour", "See classrooms, labs and shared spaces."],
-    ["Open day", "Talk with instructors and current students."],
-    ["Admissions meeting", "Ask about requirements and funding."],
-  ] },
+  {
+    id: "organizations",
+    title: "Clubs & student organizations",
+    items: ["Programming club", "Sports teams", "Volunteering club"],
+  },
+  {
+    id: "services",
+    title: "Student support services",
+    items: ["Academic advising", "Career center", "Library help"],
+  },
+  {
+    id: "tours",
+    title: "Plan a campus visit",
+    items: ["Guided campus tour", "Open day", "Meet the admissions team"],
+  },
 ];
 
 export default function CampusLifePage() {
   return (
-    <div className="page">
-      <header className="page__head">
-        <div className="page__wrap">
-          <h1>Campus life</h1>
-          <p>Clubs, support and visits: the parts of university outside the lecture hall.</p>
-        </div>
-      </header>
+    <div className="campus-page">
+      <Link to="/">Back to home</Link>
+      <h1>Campus life</h1>
 
-      <div className="page__wrap">
-        <img className="page__photo" src={students} alt="Three students talking and studying at a table" />
-        {sections.map((section) => (
-          <section key={section.id} id={section.id} className="page__row">
-            <h2>{section.title}</h2>
-            <ul className="page__list">
-              {section.items.map(([name, text]) => (
-                <li key={name}>
-                  <strong>{name}</strong>
-                  <small>{text}</small>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-        <Link to="/contact" className="page__button">Arrange a visit</Link>
-      </div>
+      {sections.map((section) => (
+        <section key={section.id} id={section.id}>
+          <h2>{section.title}</h2>
+          <ul>
+            {section.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
