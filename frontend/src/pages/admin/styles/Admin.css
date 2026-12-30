@@ -1,0 +1,31 @@
+.admin { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; background: #111218; color: #fff; font-family: Inter, system-ui, sans-serif; }
+.admin * { box-sizing: border-box; }
+.admin-side { display: flex; flex-direction: column; gap: 6px; padding: 30px 16px; border-right: 1px solid #2c2e39; }
+.admin-side p { color: #93a9ff; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; padding-left: 14px; }
+.admin-side a { color: #c5c8d6; text-decoration: none; padding: 12px 14px; border-radius: 8px; font-weight: 600; }
+.admin-side a:hover { background: #1b1d26; }
+.admin-side a.active { background: #2149e0; color: #fff; }
+.admin-content { padding: 40px; min-width: 0; }
+.admin h1 { font-size: 40px; margin: 0 0 28px; letter-spacing: -0.03em; }
+.admin-card { background: #1b1d26; border: 1px solid #2c2e39; border-radius: 12px; padding: 22px; margin-bottom: 20px; }
+.admin-card a { color: #93a9ff; }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.admin-stats span { color: #c5c8d6; }
+.admin-stats strong { display: block; font-size: 40px; margin-top: 8px; }
+.admin-row { display: flex; justify-content: space-between; border-bottom: 1px solid #2c2e39; padding-bottom: 12px; }
+.admin input, .admin select { background: #111218; color: #fff; border: 1px solid #383a44; border-radius: 8px; padding: 10px 12px; font: inherit; }
+.admin-form { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin button { background: #2149e0; color: #fff; border: 0; border-radius: 8px; padding: 10px 20px; font-weight: 700; cursor: pointer; }
+.admin button.danger { background: transparent; color: #ff7b84; border: 1px solid #ff7b84; padding: 6px 14px; }
+.admin-scroll { overflow-x: auto; }
+.admin table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.admin th, .admin td { text-align: left; padding: 14px 10px; border-bottom: 1px solid #2c2e39; }
+.admin th { color: #93a9ff; font-size: 12px; text-transform: uppercase; }
+.admin select.accepted { color: #6fe0a0; }
+.admin select.pending { color: #ffd166; }
+.admin select.rejected { color: #ff7b84; }
+@media (max-width: 760px) {
+  .admin { grid-template-columns: 1fr; }
+  .admin-side { flex-direction: row; flex-wrap: wrap; border-right: 0; }
+  .admin-content { padding: 20px; }
+}

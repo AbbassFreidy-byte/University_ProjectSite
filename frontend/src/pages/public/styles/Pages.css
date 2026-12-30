@@ -1,0 +1,9 @@
+.page { background: #111218; color: white; min-height: 100vh; padding: 60px 8%; }
+.page a { color: #93a9ff; }
+.page h1 { font-size: clamp(40px, 8vw, 72px); }
+.page section { border-top: 1px solid #383a44; padding: 20px 0; }
+.page .page-button { display: inline-block; background: #f54855; color: #111218; border: 0; padding: 16px 28px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 50px; margin-top: 30px; }
+.contact label { display: block; margin-bottom: 18px; font-weight: 600; }
+.contact input, .contact select, .contact textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px; background: #1b1d26; color: white; border: 1px solid #383a44; font: inherit; }
+.contact aside { border-left: 3px solid #93a9ff; padding-left: 24px; }

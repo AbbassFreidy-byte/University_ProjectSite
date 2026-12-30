@@ -1,0 +1,13 @@
+.in-classes { min-height: 100vh; padding: 48px 8%; background: #111218; color: #fff; font-family: Inter, system-ui, sans-serif; }
+.in-classes * { box-sizing: border-box; }
+.in-classes h1 { font-size: clamp(32px, 6vw, 52px); margin: 0 0 28px; }
+.in-classes a { color: #93a9ff; }
+.in-classes .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 24px; }
+.in-classes .card { background: #1b1d26; border: 1px solid #2c2e39; border-top: 3px solid #2149e0; border-radius: 12px; padding: 22px; }
+.in-classes .card strong { display: block; font-size: 30px; margin: 8px 0; }
+.in-classes .scroll { overflow-x: auto; }
+.in-classes table { width: 100%; border-collapse: collapse; background: #1b1d26; }
+.in-classes th, .in-classes td { text-align: left; padding: 14px; border-bottom: 1px solid #2c2e39; }
+.in-classes th { color: #93a9ff; }
+.in-classes input, .in-classes select { padding: 10px; background: #111218; color: #fff; border: 1px solid #383a44; border-radius: 8px; font: inherit; }
+.in-classes button { margin-top: 18px; padding: 12px 28px; background: #2149e0; color: #fff; border: 0; border-radius: 8px; font-weight: 700; cursor: pointer; }

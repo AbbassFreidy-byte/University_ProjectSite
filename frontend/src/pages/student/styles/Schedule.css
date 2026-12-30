@@ -1,0 +1,13 @@
+.st-schedule { min-height: 100vh; padding: 48px 8%; background: #111218; color: #fff; font-family: Inter, system-ui, sans-serif; }
+.st-schedule * { box-sizing: border-box; }
+.st-schedule h1 { font-size: clamp(32px, 6vw, 52px); margin: 0 0 28px; }
+.st-schedule a { color: #93a9ff; }
+.st-schedule .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 24px; }
+.st-schedule .card { background: #1b1d26; border: 1px solid #2c2e39; border-top: 3px solid #2149e0; border-radius: 12px; padding: 22px; }
+.st-schedule .card strong { display: block; font-size: 30px; margin: 8px 0; }
+.st-schedule .scroll { overflow-x: auto; }
+.st-schedule table { width: 100%; border-collapse: collapse; background: #1b1d26; }
+.st-schedule th, .st-schedule td { text-align: left; padding: 14px; border-bottom: 1px solid #2c2e39; }
+.st-schedule th { color: #93a9ff; }
+.st-schedule input, .st-schedule select { padding: 10px; background: #111218; color: #fff; border: 1px solid #383a44; border-radius: 8px; font: inherit; }
+.st-schedule button { margin-top: 18px; padding: 12px 28px; background: #2149e0; color: #fff; border: 0; border-radius: 8px; font-weight: 700; cursor: pointer; }

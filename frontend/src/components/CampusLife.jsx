@@ -1,12 +1,12 @@
 import students from "../assets/students.jpg";
 import "./styles/CampusLife.css";
 
+import { Link } from "react-router-dom";
 const links = [
-  { label: "Clubs & student organizations", href: "#organizations" },
-  { label: "Student support services", href: "#services" },
-  { label: "Plan a campus visit", href: "#tours" },
+  { label: "Clubs & student organizations", href: "/campus-life#organizations" },
+  { label: "Student support services", href: "/campus-life#services" },
+  { label: "Plan a campus visit", href: "/campus-life#tours" },
 ];
-
 export default function CampusLife() {
   return (
     <section className="campus" id="campus-life">
@@ -30,12 +30,12 @@ export default function CampusLife() {
           <ul className="campus__links">
             {links.map((link) => (
               <li key={link.label}>
-                <a href={link.href}>
-                  {link.label}
+                <Link to={link.href}>
+                {link.label}
                   <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
                     <path d="M1 9 9 1M2 1h7v7" fill="none" stroke="currentColor" strokeWidth="1.6" />
                   </svg>
-                </a>
+               </Link>
               </li>
             ))}
           </ul>

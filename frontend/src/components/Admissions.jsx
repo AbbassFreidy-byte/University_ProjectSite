@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./styles/Admissions.css";
 
 function Arrow() {
@@ -26,12 +27,12 @@ export default function Admissions() {
             before you submit.
           </p>
           <div className="admissions__buttons">
-            <a href="#apply" className="admissions__button admissions__button--solid">
+            <Link to="/apply" className="admissions__button admissions__button--solid">
               How to apply <Arrow />
-            </a>
-            <a href="#funding" className="admissions__button">
+            </Link>
+            <Link to="/funding" className="admissions__button">
               Funding options <Arrow />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

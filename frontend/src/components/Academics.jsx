@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./styles/Academics.css";
 
 const fields = [
@@ -37,22 +38,22 @@ export default function Academics() {
               Explore programs by subject and find out what you’ll study at each
               degree level.
             </p>
-            <a href="#programs" className="academics__button">
+            <Link to="/programs" className="academics__button">
               See all programs <Arrow />
-            </a>
+            </Link>
           </div>
 
           <ul className="academics__list">
             {fields.map((field, index) => (
               <li key={field.title}>
-                <a href="#programs">
+                <Link to="/programs">
                   <span className="academics__number">0{index + 1}</span>
                   <span>
                     <strong>{field.title}</strong>
                     <small>{field.text}</small>
                   </span>
                   <Arrow />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -60,13 +61,13 @@ export default function Academics() {
 
         <div className="academics__levels">
           {levels.map((level) => (
-            <a key={level.id} id={level.id} href={`#${level.id}`}>
+            <Link key={level.id} id={level.id} to={`/${level.id}`}>
               <span>
                 <strong>{level.title}</strong>
                 <small>{level.text}</small>
               </span>
               <Arrow />
-            </a>
+            </Link>
           ))}
         </div>
       </div>
