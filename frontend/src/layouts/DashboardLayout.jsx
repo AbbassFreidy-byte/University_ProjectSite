@@ -26,8 +26,7 @@ export default function DashboardLayout() {
           <span className="portal__brand-icon"></span>
 
           <div>
-            <strong>University</strong>
-            <small> Student Portal</small>
+            <strong>Student Portal</strong>
           </div>
         </div>
 
