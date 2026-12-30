@@ -1,25 +1,22 @@
-import "./styles/MyCourses.css";
-
-const courses = [
-  ["Programming I", "Dr. Haddad", 70],
-  ["Data Structures", "Dr. Khalil", 45],
-  ["Databases", "Dr. Nassar", 90],
-];
-
-
+import { courses, schedule } from "../../data/sampleData";
+import "../../layouts/DashboardLayout.css";
 export default function MyCourses() {
   return (
-    <div className="st-courses">
+    <>
       <h1>My courses</h1>
-      <div className="grid">
-        {courses.map(([name, teacher, progress]) => (
-          <div className="card" key={name}>
-            <h2>{name}</h2>
-            <p>{teacher}</p>
-            <progress value={progress} max="100" /> {progress}%
+      <div className="portal__grid">
+        {courses.map((c) => (
+          <div className="portal__card" key={c.code}>
+            <p>{c.code} · {c.credits} credits</p>
+            <h2>{c.name}</h2>
+            <p>{c.teacher}</p>
+            <p>Room: {[...new Set(schedule.filter((s) => s.code === c.code).map((s) => s.room))].join(", ")}</p>
+            <p>Next: {c.next}</p>
+            <progress value={c.progress} max="100" aria-label={`${c.name} progress`} />
+            <p>{c.progress}% complete</p>
           </div>
         ))}
       </div>
-    </div>
+    </>
   );
 }

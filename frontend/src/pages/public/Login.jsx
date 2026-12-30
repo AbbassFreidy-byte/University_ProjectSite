@@ -1,14 +1,15 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./styles/Auth.css";
 
 export default function Login() {
-  const [message, setMessage] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // TODO: send the email and password to the Node.js backend
-    setMessage("Login isn’t connected to the server yet.");
+    // TEMPORARY: the backend will check the password and return the role
+    const role = new FormData(e.currentTarget).get("role");
+    localStorage.setItem("role", role);
+    navigate(`/${role}`);
   };
 
   return (
@@ -26,10 +27,16 @@ export default function Login() {
             Password
             <input type="password" name="password" autoComplete="current-password" required />
           </label>
+          <label>
+            Role (temporary)
+            <select name="role">
+              <option value="student">Student</option>
+              <option value="instructor">Instructor</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
           <button type="submit">Log in</button>
         </form>
-
-        {message && <p role="status" className="auth__message">{message}</p>}
 
         <p>
           New here? <Link to="/signup">Create an account</Link>

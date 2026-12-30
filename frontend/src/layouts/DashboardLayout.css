@@ -1,0 +1,26 @@
+.portal { display: grid; grid-template-columns: 220px 1fr; min-height: 80vh; background: #101218; color: #fff; font-family: "Inter", system-ui, sans-serif; line-height: 1.5; }
+.portal *, .portal *::before, .portal *::after { box-sizing: border-box; }
+.portal__side { display: flex; flex-direction: column; gap: 4px; padding: 32px 16px; border-right: 1px solid #3a3d4a; }
+.portal__side a, .portal__side button { padding: 11px 14px; border: 0; background: none; color: #c5c8d6; font: 600 14px "Inter", system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.portal__side a.active { background: #2149df; color: #fff; }
+.portal__side button { margin-top: 24px; color: #f44955; }
+.portal__content { min-width: 0; padding: 40px; }
+.portal h1 { margin: 0 0 28px; font-size: 40px; font-weight: 800; letter-spacing: -0.04em; }
+.portal h2 { margin: 32px 0 12px; font-size: 20px; }
+.portal__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.portal__card { padding: 20px; border: 1px solid #3a3d4a; border-top: 3px solid #2149df; }
+.portal__card h2 { margin: 0 0 8px; font-size: 18px; }
+.portal__card p { margin: 4px 0; color: #c5c8d6; font-size: 14px; }
+.portal__card strong { display: block; font-size: 28px; }
+.portal__card progress { width: 100%; margin-top: 10px; accent-color: #93a9ff; }
+.portal a { color: #93a9ff; }
+.portal__scroll { overflow-x: auto; }
+.portal table { width: 100%; border-collapse: collapse; }
+.portal th, .portal td { padding: 13px 12px; border-bottom: 1px solid #3a3d4a; text-align: left; white-space: nowrap; }
+.portal th { color: #93a9ff; font-size: 13px; }
+@media (max-width: 760px) {
+  .portal { display: block; }
+  .portal__side { flex-direction: row; overflow-x: auto; padding: 12px; border-right: 0; border-bottom: 1px solid #3a3d4a; white-space: nowrap; }
+  .portal__side button { margin-top: 0; }
+  .portal__content { padding: 28px 16px; }
+}
