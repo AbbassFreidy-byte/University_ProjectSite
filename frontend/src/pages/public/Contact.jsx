@@ -18,10 +18,14 @@ export default function Contact() {
 
   return (
     <div className="page">
-      <h1>Contact us</h1>
-      <p>Send us your question and we will help you.</p>
+      <header className="page__head">
+        <div className="page__wrap">
+          <h1>Contact us</h1>
+          <p>Send us your question and we will help you.</p>
+        </div>
+      </header>
 
-      <div className="contact">
+      <div className="page__wrap contact">
         <form onSubmit={send}>
           <label>
             Your name
@@ -40,7 +44,7 @@ export default function Contact() {
             Message
             <textarea name="message" rows="6" value={form.message} onChange={change} required />
           </label>
-          <button type="submit" className="page-button">Open email to send</button>
+          <button type="submit" className="page__button">Open email to send</button>
         </form>
 
         <aside>

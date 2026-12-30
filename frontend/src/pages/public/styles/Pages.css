@@ -1,9 +1,38 @@
-.page { background: #111218; color: white; min-height: 100vh; padding: 60px 8%; }
-.page a { color: #93a9ff; }
-.page h1 { font-size: clamp(40px, 8vw, 72px); }
-.page section { border-top: 1px solid #383a44; padding: 20px 0; }
-.page .page-button { display: inline-block; background: #f54855; color: #111218; border: 0; padding: 16px 28px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 50px; margin-top: 30px; }
-.contact label { display: block; margin-bottom: 18px; font-weight: 600; }
-.contact input, .contact select, .contact textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px; background: #1b1d26; color: white; border: 1px solid #383a44; font: inherit; }
-.contact aside { border-left: 3px solid #93a9ff; padding-left: 24px; }
+.page { background: #101218; color: #fff; font-family: "Inter", system-ui, sans-serif; line-height: 1.6; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page__wrap { max-width: 1440px; margin: 0 auto; padding: 56px 80px; }
+.page a { color: inherit; }
+.page a:focus-visible, .page :is(input, select, textarea, button):focus-visible { outline: 2px solid #93a9ff; outline-offset: 3px; }
+
+.page__head { background: #2149df; }
+.page h1 { margin: 0 0 16px; font-size: clamp(42px, 6vw, 72px); font-weight: 800; line-height: 1.08; letter-spacing: -0.045em; }
+.page__head p { max-width: 560px; margin: 0; color: #cdd7ff; font-size: 18px; }
+.page h2 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; }
+
+.page__row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px 60px; padding: 36px 0; border-top: 1px solid #3a3d4a; scroll-margin-top: 24px; }
+.page__list { margin: 0; padding: 0; list-style: none; color: #c5c8d6; }
+.page__list li { padding: 10px 0; }
+.page__list li + li { border-top: 1px solid #3a3d4a; }
+.page__list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; }
+.page__list a:hover strong { color: #93a9ff; }
+.page__list strong, .page__list small { display: block; }
+.page__list strong { color: #fff; font-size: 17px; }
+.page__list small { font-size: 14px; }
+
+.page .page__button { display: inline-block; margin-top: 24px; padding: 15px 28px; border: 0; background: #f44955; color: #101218; font: 700 14px "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.page .page__button:hover { background: #ff6872; }
+.page__photo { display: block; width: 100%; height: 378px; margin-bottom: 48px; object-fit: cover; }
+
+.contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; }
+.contact label { display: block; margin-bottom: 18px; font-weight: 600; font-size: 14px; }
+.contact input, .contact select, .contact textarea { display: block; width: 100%; margin-top: 8px; padding: 13px 14px; background: #101218; color: #fff; border: 1px solid #6b7085; font: inherit; }
+.contact aside { padding-left: 32px; border-left: 3px solid #93a9ff; }
+.contact aside h2 { margin-top: 24px; font-size: 18px; }
+.contact aside h2:first-child { margin-top: 0; }
+.contact aside p { margin: 6px 0 0; color: #c5c8d6; }
+
+@media (max-width: 960px) {
+  .page__wrap { padding: 40px 20px; }
+  .page__row, .contact { grid-template-columns: 1fr; }
+  .page__photo { height: 240px; }
+}
