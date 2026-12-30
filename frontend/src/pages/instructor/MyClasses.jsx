@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
-import "./styles/MyClasses.css";const classes = [
+import "./styles/MyClasses.css";
+
+const classes = [
   ["CS101", "Programming I", 32, "Mon 09:00"],
   ["CS201", "Data Structures", 27, "Tue 11:00"],
   ["CS305", "Databases", 24, "Thu 14:00"],

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./styles/InstructorDashboardGrades.css";
+
 const items = [
   ["My classes", "3", "/instructor/classes"],
   ["Grades to enter", "12", "/instructor/grades"],

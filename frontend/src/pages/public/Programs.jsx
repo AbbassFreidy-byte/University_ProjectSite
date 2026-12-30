@@ -1,37 +1,37 @@
 import { Link } from "react-router-dom";
-import "./styles/Programs.css";
+import { fields } from "../../data/programs";
+import "./styles/Pages.css";
 
-const fields = [
-  { name: "Engineering & technology", programs: ["Computer Science", "Data Science", "Civil Engineering"] },
-  { name: "Business & economics", programs: ["Management", "Finance", "Entrepreneurship"] },
-  { name: "Arts, design & humanities", programs: ["Visual Communication", "Languages", "Media Studies"] },
-  { name: "Health & life sciences", programs: ["Biology", "Public Health", "Nutrition"] },
-  { name: "Education & social sciences", programs: ["Teaching", "Psychology", "Social Research"] },
-];
-
-function Programs() {
+export default function Programs() {
   return (
-    <main className="programs">
-      <Link to="/" className="programs-back">Back to home</Link>
-      <h1>All programs</h1>
+    <div className="page">
+      <header className="page__head">
+        <div className="page__wrap">
+          <h1>Find your program.</h1>
+          <p>Fifteen programs across five fields. Choose one to see what you’ll study.</p>
+        </div>
+      </header>
 
-      {fields.map((field) => (
-        <section key={field.name} className="programs-field">
-          <h2>{field.name}</h2>
-          <ul>
-            {field.programs.map((program) => (
-              <li key={program}>
-              <Link to={`/programs/${program.toLowerCase().replaceAll(" ", "-")}`}>
-                  <span>{program}</span>
-                 <span> ↗</span>
-                </Link>
-</li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </main>
+      <div className="page__wrap">
+        {fields.map((field) => (
+          <section key={field.name} className="page__row">
+            <h2>{field.name}</h2>
+            <ul className="page__list">
+              {field.programs.map((program) => (
+                <li key={program.id}>
+                  <Link to={`/programs/${program.id}`}>
+                    <span>
+                      <strong>{program.name}</strong>
+                      <small>{program.about}</small>
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }
-
-export default Programs;
