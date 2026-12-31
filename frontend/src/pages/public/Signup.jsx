@@ -46,7 +46,14 @@ export default function Signup() {
             <input type="email" name="email" autoComplete="email" required />
           </label>
           <label>
-            Major
+            I am a
+            <select name="role">
+              <option value="student">Student</option>
+              <option value="instructor">Instructor</option>
+            </select>
+          </label>
+          <label>
+            Major (to study or to teach)
             <select name="major" defaultValue="" required>
               <option value="" disabled>Choose a major</option>
               {fields.map((field) => (

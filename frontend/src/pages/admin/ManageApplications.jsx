@@ -31,6 +31,12 @@ export default function ManageApplications() {
     }
   }
 
+  async function clearDecided() {
+    const res = await apiFetch("/applications/clear", { method: "PUT" });
+    if (res.ok) setRows((current) => current.filter((r) => r.status === "Pending"));
+    else setMessage("Could not clear.");
+  }
+
   const pending = rows.filter((r) => r.status === "Pending").length;
 
   return (
@@ -38,13 +44,14 @@ export default function ManageApplications() {
       <h1>Applications</h1>
       <p>{pending} waiting for your decision</p>
       <div className="admin-card">
+        <button onClick={clearDecided}>Clear accepted and rejected</button>
         <div className="admin-scroll">
           <table>
-            <thead><tr><th>Name</th><th>Email</th><th>Major</th><th>Status</th><th>Action</th></tr></thead>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Major</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id}>
-                  <td>{r.name}</td><td>{r.email}</td><td>{r.major}</td>
+                  <td>{r.name}</td><td>{r.email}</td><td>{r.role}</td><td>{r.major}</td>
                   <td className={r.status.toLowerCase()}>{r.status}</td>
                   <td>
                     {r.status === "Pending" && (

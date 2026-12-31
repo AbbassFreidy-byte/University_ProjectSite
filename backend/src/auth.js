@@ -11,6 +11,7 @@ const signupSchema = z.object({
   email,
   password: z.string().min(8).max(72),
   major: z.enum(majors),
+  role: z.enum(["student", "instructor"]).default("student"), // never admin
 });
 const loginSchema = z.object({ email, password: z.string().min(1).max(72) });
 
@@ -22,11 +23,10 @@ router.post("/signup", async (req, res) => {
   if (!input.success) {
     return res.status(400).json({ error: "Enter a name, a valid email, a major and a password of 8 to 72 characters." });
   }
-  const { name, email, password, major } = input.data;
+  const { name, email, password, major, role } = input.data;
   const hash = await bcrypt.hash(password, 10);
   try {
-    // The role is never read from the request: new accounts are always students
-    await db.query("INSERT INTO users (name, email, password_hash, major) VALUES (?, ?, ?, ?)", [name, email, hash, major]);
+    await db.query("INSERT INTO users (name, email, password_hash, major, role) VALUES (?, ?, ?, ?, ?)", [name, email, hash, major, role]);
   } catch (error) {
     if (error.code === "ER_DUP_ENTRY") return res.status(409).json({ error: "That email is already registered." });
     throw error;

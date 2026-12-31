@@ -1,7 +1,5 @@
-import ManageTable from "./ManageTable";
-import { users } from "./adminData";
-import "./styles/Admin.css";
+import DbTable from "./DbTable";
 
 export default function ManageUsers() {
-  return <ManageTable title="Users" data={users} columns={["name", "email", "role"]} canAdd />;
+  return <DbTable key="Users" title="Users" path="/users" columns={["name", "email", "role", "major"]} canDelete />;
 }

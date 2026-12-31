@@ -1,32 +1,17 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import InstructorLayout from "./InstructorLayout";
-
-import { apiFetch } from "../../api";
+import useApi from "../../useApi";
 
 export default function MyClasses() {
-  const [classes, setClasses] = useState([]);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    apiFetch(`/classes`)
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then(setClasses)
-      .catch(() => setError("Cannot reach the server."));
-  }, []);
-
+  const { data, error } = useApi("/teaching");
   return (
     <InstructorLayout title="My classes">
       {error && <p>{error}</p>}
       <div className="ins-table">
         <table>
-          <thead><tr><th>Code</th><th>Class</th><th>Students</th><th>Time</th></tr></thead>
+          <thead><tr><th>Code</th><th>Course</th><th>Students</th></tr></thead>
           <tbody>
-            {classes.map((c) => (
-              <tr key={c.code}>
-                <td>{c.code}</td><td>{c.name}</td><td>{c.students}</td><td>{c.time}</td>
-              </tr>
-            ))}
+            {data?.courses.map((c) => <tr key={c.code}><td>{c.code}</td><td>{c.name}</td><td>{data.students.length}</td></tr>)}
           </tbody>
         </table>
       </div>

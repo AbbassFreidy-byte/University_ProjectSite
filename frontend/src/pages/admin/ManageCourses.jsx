@@ -1,7 +1,5 @@
-import ManageTable from "./ManageTable";
-import { courses } from "./adminData";
-import "./styles/Admin.css";
+import DbTable from "./DbTable";
 
 export default function ManageCourses() {
-  return <ManageTable title="Courses" data={courses} columns={["code", "name", "credits"]} canAdd />;
+  return <DbTable key="Courses" title="Courses" path="/courses" columns={["code", "name", "major", "credits"]} />;
 }

@@ -1,82 +1,66 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import InstructorLayout from "./InstructorLayout";
-
+import useApi from "../../useApi";
 import { apiFetch } from "../../api";
-const getJson = (url) => apiFetch(url).then((res) => (res.ok ? res.json() : Promise.reject()));
+
+const exams = ["Quiz", "Assignment", "Midterm", "Final"];
 
 export default function EnterGrades() {
-  const [classes, setClasses] = useState([]);
-  const [code, setCode] = useState("");
-  const [students, setStudents] = useState([]);
+  const { data, error, reload } = useApi("/teaching");
+  const [picked, setPicked] = useState("");
+  const [exam, setExam] = useState("Quiz");
   const [message, setMessage] = useState("");
+  const course = picked || data?.courses[0]?.code;
 
-  // load the class list once
-  useEffect(() => {
-    getJson(`/classes`)
-      .then((rows) => {
-        setClasses(rows);
-        if (rows.length) setCode(rows[0].code);
-      })
-      .catch(() => setMessage("Cannot reach the server."));
-  }, []);
-
-  // load students when the class changes
-  useEffect(() => {
-    if (!code) return;
-    let current = true;
-    setStudents([]);
-    setMessage("");
-    getJson(`/classes/${code}/students`)
-      .then((rows) => current && setStudents(rows))
-      .catch(() => current && setMessage("Cannot load students."));
-    return () => { current = false; };
-  }, [code]);
-
-  function change(id, value) {
-    const grade = value === "" ? null : Number(value);
-    setStudents(students.map((s) => (s.id === id ? { ...s, grade } : s)));
-    setMessage("");
-  }
-
-  async function save(e) {
+  async function save(e, studentId) {
     e.preventDefault();
-    try {
-      const res = await apiFetch(`/classes/${code}/grades`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ grades: students }),
-      });
-      setMessage(res.ok ? "Grades saved." : "Could not save. Use whole numbers 0 to 100.");
-    } catch {
-      setMessage("Cannot reach the server.");
-    }
+    const score = Number(new FormData(e.currentTarget).get("score"));
+    const res = await apiFetch("/grades", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ studentId, course, exam, score }),
+    });
+    setMessage(res.ok ? "Grade saved." : (await res.json()).error);
+    if (res.ok) reload();
   }
 
   return (
     <InstructorLayout title="Enter grades">
-      <select aria-label="Class" value={code} onChange={(e) => setCode(e.target.value)}>
-        {classes.map((c) => <option key={c.code} value={c.code}>{c.code} - {c.name}</option>)}
-      </select>
-      <form onSubmit={save}>
-        <div className="ins-table">
-        <table>
-          <thead><tr><th>Student</th><th>Grade (0-100)</th></tr></thead>
-          <tbody>
-            {students.map((s) => (
-              <tr key={s.id}>
-                <td>{s.name}</td>
-                <td>
-                  <input type="number" min="0" max="100" aria-label={s.name}
-                    value={s.grade ?? ""} onChange={(e) => change(s.id, e.target.value)} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        </div>
-        <button type="submit">Save grades</button>
-      </form>
-      <p role="status">{message}</p>
+      {error && <p>{error}</p>}
+      {data && (
+        <>
+          <select aria-label="Course" value={course} onChange={(e) => { setPicked(e.target.value); setMessage(""); }}>
+            {data.courses.map((c) => <option key={c.code} value={c.code}>{c.code} - {c.name}</option>)}
+          </select>{" "}
+          <select aria-label="Exam type" value={exam} onChange={(e) => { setExam(e.target.value); setMessage(""); }}>
+            {exams.map((x) => <option key={x}>{x}</option>)}
+          </select>
+          <div className="ins-table">
+            <table>
+              <thead><tr><th>Student</th><th>{exam} grade (0-100)</th></tr></thead>
+              <tbody>
+                {data.students.map((s) => {
+                  const saved = data.grades.find((g) => g.student_id === s.id && g.course_code === course && g.exam === exam);
+                  return (
+                    <tr key={`${s.id}-${course}-${exam}`}>
+                      <td>{s.name}</td>
+                      <td>
+                        <form onSubmit={(e) => save(e, s.id)}>
+                          <input name="score" type="number" min="0" max="100" required placeholder="No grade yet"
+                            aria-label={s.name} defaultValue={saved?.score ?? ""} />{" "}
+                          <button type="submit">Save</button>
+                        </form>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {!data.students.length && <p>No accepted students in {data.major} yet.</p>}
+          <p role="status">{message}</p>
+        </>
+      )}
     </InstructorLayout>
   );
 }

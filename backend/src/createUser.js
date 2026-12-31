@@ -9,8 +9,8 @@ async function main() {
     throw new Error('Usage: node src/createUser.js <instructor|admin> <email> <password (8+)> "<name>"');
   }
   await db.query(
-    `INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)
-     ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash), role = VALUES(role)`,
+    `INSERT INTO users (name, email, password_hash, role, status) VALUES (?, ?, ?, ?, 'Accepted')
+     ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash), role = VALUES(role), status = 'Accepted'`,
     [name, email.trim().toLowerCase(), await bcrypt.hash(password, 10), role]
   );
   console.log(`${role} account ready: ${email}`);
