@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { clearSession } from "../api";
+import { apiFetch, clearSession } from "../api";
 import "./DashboardLayout.css";
 
 const links = [
@@ -12,6 +13,15 @@ const links = [
 
 export default function DashboardLayout() {
   const navigate = useNavigate();
+  const [me, setMe] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    apiFetch("/me")
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then(setMe)
+      .catch(() => setError("Cannot load your account."));
+  }, []);
 
   const logout = () => {
     clearSession();
@@ -57,7 +67,20 @@ export default function DashboardLayout() {
       </nav>
 
       <main className="portal__content">
-        <Outlet />
+        {!me ? (
+          <p>{error || "Loading..."}</p>
+        ) : me.status === "Accepted" ? (
+          <Outlet context={me} />
+        ) : (
+          <>
+            <h1>{me.status === "Pending" ? "Application under review" : "Application not accepted"}</h1>
+            <p>
+              {me.status === "Pending"
+                ? `Your application for ${me.major} is waiting for the admin’s decision.`
+                : `Your application for ${me.major} was rejected.`}
+            </p>
+          </>
+        )}
       </main>
 
     </div>

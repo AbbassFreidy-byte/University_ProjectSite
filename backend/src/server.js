@@ -72,6 +72,28 @@ app.put("/api/classes/:code/grades", route(async (req, res) => {
   res.json({ success: true });
 }));
 
+// A logged-in user's own details
+app.get("/api/me", requireRole("student", "instructor", "admin"), route(async (req, res) => {
+  const [[user]] = await db.query("SELECT id, name, email, major, status FROM users WHERE id = ?", [req.user.id]);
+  if (!user) return res.status(404).json({ error: "Account not found" });
+  res.json(user);
+}));
+
+app.get("/api/applications", requireRole("admin"), route(async (req, res) => {
+  const [rows] = await db.query(
+    "SELECT id, name, email, major, status FROM users WHERE role = 'student' AND major IS NOT NULL ORDER BY status, id DESC"
+  );
+  res.json(rows);
+}));
+
+app.put("/api/applications/:id", requireRole("admin"), route(async (req, res) => {
+  const status = req.body?.status;
+  if (!["Accepted", "Rejected"].includes(status)) return res.status(400).json({ error: "Invalid status" });
+  const [result] = await db.query("UPDATE users SET status = ? WHERE id = ? AND role = 'student'", [status, req.params.id]);
+  if (!result.affectedRows) return res.status(404).json({ error: "Application not found" });
+  res.json({ success: true });
+}));
+
 app.use((error, req, res, next) => {
   console.error(error.message);
   res.status(error.status || 500).json({ error: "Server error" });

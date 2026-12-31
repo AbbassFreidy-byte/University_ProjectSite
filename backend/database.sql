@@ -20,3 +20,6 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash VARCHAR(100) NOT NULL,
   role ENUM('student','instructor','admin') NOT NULL DEFAULT 'student'
 );
+-- Major and admission decision (also upgrades an existing users table)
+ALTER TABLE users ADD COLUMN IF NOT EXISTS major VARCHAR(100) NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS status ENUM('Pending','Accepted','Rejected') NOT NULL DEFAULT 'Pending';

@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { student, courses, schedule, announcements, deadlines, courseName, gpa } from "../../data/sampleData";
+import { Link, useOutletContext } from "react-router-dom";
+import { courses, schedule, announcements, deadlines, courseName, gpa } from "../../data/sampleData";
 import "../../layouts/DashboardLayout.css";
 
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -16,11 +16,13 @@ function nextClass() {
 }
 
 export default function StudentDashboard() {
+  const me = useOutletContext();
   const next = nextClass();
 
   return (
     <>
-      <h1>Welcome back, {student.name.split(" ")[0]}</h1>
+      <h1>Welcome back, {me.name.split(" ")[0]}</h1>
+      <p>Major: {me.major}</p>
       <div className="portal__grid">
         <div className="portal__card"><p>Next class</p><strong>{next.day} {next.start}</strong><p>{courseName(next.code)}, {next.room}</p></div>
         <div className="portal__card"><p>Courses</p><strong>{courses.length}</strong><Link to="/student/courses">View courses</Link></div>

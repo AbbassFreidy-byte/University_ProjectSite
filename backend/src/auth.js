@@ -3,12 +3,14 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { z } = require("zod");
 const db = require("./db");
+const majors = require("./majors");
 
 const email = z.string().trim().toLowerCase().pipe(z.email().max(150));
 const signupSchema = z.object({
   name: z.string().trim().min(2).max(100),
   email,
   password: z.string().min(8).max(72),
+  major: z.enum(majors),
 });
 const loginSchema = z.object({ email, password: z.string().min(1).max(72) });
 
@@ -18,13 +20,13 @@ const router = express.Router();
 router.post("/signup", async (req, res) => {
   const input = signupSchema.safeParse(req.body);
   if (!input.success) {
-    return res.status(400).json({ error: "Enter a name, a valid email and a password of 8 to 72 characters." });
+    return res.status(400).json({ error: "Enter a name, a valid email, a major and a password of 8 to 72 characters." });
   }
-  const { name, email, password } = input.data;
+  const { name, email, password, major } = input.data;
   const hash = await bcrypt.hash(password, 10);
   try {
     // The role is never read from the request: new accounts are always students
-    await db.query("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)", [name, email, hash]);
+    await db.query("INSERT INTO users (name, email, password_hash, major) VALUES (?, ?, ?, ?)", [name, email, hash, major]);
   } catch (error) {
     if (error.code === "ER_DUP_ENTRY") return res.status(409).json({ error: "That email is already registered." });
     throw error;

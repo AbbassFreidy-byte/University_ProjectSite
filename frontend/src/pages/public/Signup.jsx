@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { fields } from "../../data/programs";
 import { API } from "../../api";
 import "./styles/Auth.css";
 
@@ -43,6 +44,17 @@ export default function Signup() {
           <label>
             Email
             <input type="email" name="email" autoComplete="email" required />
+          </label>
+          <label>
+            Major
+            <select name="major" defaultValue="" required>
+              <option value="" disabled>Choose a major</option>
+              {fields.map((field) => (
+                <optgroup key={field.name} label={field.name}>
+                  {field.programs.map((program) => <option key={program.id}>{program.name}</option>)}
+                </optgroup>
+              ))}
+            </select>
           </label>
           <label>
             Password

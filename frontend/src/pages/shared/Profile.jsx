@@ -1,9 +1,9 @@
-import { student } from "../../data/sampleData";
+import { useOutletContext } from "react-router-dom";
 
 export default function Profile() {
+  const me = useOutletContext();
   const rows = [
-    ["Name", student.name], ["Student ID", student.id], ["Major", student.major],
-    ["Year", student.year], ["Email", student.email],
+    ["Name", me.name], ["Major", me.major], ["Email", me.email],
   ];
 
   return (
