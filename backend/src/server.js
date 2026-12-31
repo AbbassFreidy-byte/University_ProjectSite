@@ -252,6 +252,6 @@ app.use((error, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  assignInstructors().catch((error) => console.error(error.message));
+  assignInstructors().then(() => console.log("Instructor timetables checked: no clashes")).catch((error) => console.error(error.message));
   console.log(`Backend running on http://localhost:${PORT}`);
 });

@@ -6,7 +6,7 @@ const overlap = (a, b) => a.day === b.day && a.start < b.end && b.start < a.end;
 
 export default function Schedule() {
   const { data, error, reload } = useApi("/registration");
-  const [picked, setPicked] = useState({});
+  const [picked, setPicked] = useState({}); // course code -> section number
   const [message, setMessage] = useState("");
   useEffect(() => {
     if (data) setPicked(data.locked ? Object.fromEntries(data.current.map((c) => [c.code, c.section])) : {});
