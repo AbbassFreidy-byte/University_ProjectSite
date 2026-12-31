@@ -17,6 +17,7 @@ import ManageApplications from "./pages/admin/ManageApplications";
 import ManageCourses from "./pages/admin/ManageCourses";
 import ManageUsers from "./pages/admin/ManageUsers";
 import { portalRoutes } from "./portalRoutes";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import BackendTest from "./pages/public/Backendtest";
 
@@ -39,11 +40,13 @@ export default function App() {
 {["apply", "funding", "undergraduate", "graduate", "transfer", "privacy", "accessibility"].map((p) => (
   <Route key={p} path={`/${p}`} element={<InfoPage key={p} page={p} />} />
 ))}
+<Route element={<ProtectedRoute role="admin" />}>
 <Route path="/admin" element={<AdminLayout />}>
   <Route index element={<AdminDashboard />} />
   <Route path="applications" element={<ManageApplications />} />
   <Route path="courses" element={<ManageCourses />} />
   <Route path="users" element={<ManageUsers />} />
+</Route>
 </Route>
   {portalRoutes}
         </Routes>

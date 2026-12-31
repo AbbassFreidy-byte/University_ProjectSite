@@ -1,12 +1,22 @@
+require("dotenv").config({ path: require("path").join(__dirname, "../.env"), quiet: true });
 const express = require("express");
 const cors = require("cors");
 const db = require("./db");
+const { router: authRoutes, requireRole } = require("./auth");
+
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET is missing. Create backend/.env (see .env.example).");
+  process.exit(1);
+}
 
 const app = express();
 const PORT = 5000;
 
 app.use(cors());
-app.use(express.json()); 
+app.use(express.json());
+app.use("/api/auth", authRoutes);
+// Everything about classes and grades is for instructors and admins only
+app.use(["/api/classes", "/api/summary"], requireRole("instructor", "admin"));
 
 const route = (handler) => async (req, res) => {
   try {
@@ -61,6 +71,11 @@ app.put("/api/classes/:code/grades", route(async (req, res) => {
   }
   res.json({ success: true });
 }));
+
+app.use((error, req, res, next) => {
+  console.error(error.message);
+  res.status(error.status || 500).json({ error: "Server error" });
+});
 
 app.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);

@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import InstructorLayout from "./InstructorLayout";
 
-const API = "http://localhost:5000/api";
+import { apiFetch } from "../../api";
 
 export default function MyClasses() {
   const [classes, setClasses] = useState([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${API}/classes`)
+    apiFetch(`/classes`)
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then(setClasses)
       .catch(() => setError("Cannot reach the server."));

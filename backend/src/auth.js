@@ -1,0 +1,59 @@
+const express = require("express");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const { z } = require("zod");
+const db = require("./db");
+
+const email = z.string().trim().toLowerCase().pipe(z.email().max(150));
+const signupSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email,
+  password: z.string().min(8).max(72),
+});
+const loginSchema = z.object({ email, password: z.string().min(1).max(72) });
+
+const router = express.Router();
+
+// Express 5 passes errors from async handlers to the error handler in server.js
+router.post("/signup", async (req, res) => {
+  const input = signupSchema.safeParse(req.body);
+  if (!input.success) {
+    return res.status(400).json({ error: "Enter a name, a valid email and a password of 8 to 72 characters." });
+  }
+  const { name, email, password } = input.data;
+  const hash = await bcrypt.hash(password, 10);
+  try {
+    // The role is never read from the request: new accounts are always students
+    await db.query("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)", [name, email, hash]);
+  } catch (error) {
+    if (error.code === "ER_DUP_ENTRY") return res.status(409).json({ error: "That email is already registered." });
+    throw error;
+  }
+  res.status(201).json({ success: true });
+});
+
+router.post("/login", async (req, res) => {
+  const input = loginSchema.safeParse(req.body);
+  if (!input.success) return res.status(400).json({ error: "Enter your email and password." });
+
+  const [[user]] = await db.query("SELECT * FROM users WHERE email = ?", [input.data.email]);
+  if (!user || !(await bcrypt.compare(input.data.password, user.password_hash))) {
+    return res.status(401).json({ error: "Wrong email or password." });
+  }
+  const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "2h" });
+  res.json({ token, role: user.role, name: user.name });
+});
+
+// Allows the request only with a valid token and one of the listed roles
+const requireRole = (...roles) => (req, res, next) => {
+  const token = (req.headers.authorization || "").replace("Bearer ", "");
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    return res.status(401).json({ error: "Please log in." });
+  }
+  if (!roles.includes(req.user.role)) return res.status(403).json({ error: "Not allowed." });
+  next();
+};
+
+module.exports = { router, requireRole };

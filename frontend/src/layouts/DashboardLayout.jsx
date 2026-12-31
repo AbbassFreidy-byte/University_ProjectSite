@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { clearSession } from "../api";
 import "./DashboardLayout.css";
 
 const links = [
@@ -13,7 +14,7 @@ export default function DashboardLayout() {
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.removeItem("role");
+    clearSession();
     navigate("/login");
   };
 

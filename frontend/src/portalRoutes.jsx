@@ -4,6 +4,7 @@ import InstructorDashboardGrades from "./pages/instructor/InstructorDashboardGra
 import MyClasses from "./pages/instructor/MyClasses";
 import EnterGrades from "./pages/instructor/EnterGrades";
 
+import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
 
 import StudentDashboard from "./pages/student/StudentDashboard";
@@ -13,6 +14,7 @@ import Schedule from "./pages/student/Schedule";
 
 export const portalRoutes = (
   <>
+    <Route element={<ProtectedRoute role="instructor" />}>
     {/* INSTRUCTOR ROUTES */}
 
     <Route
@@ -30,6 +32,9 @@ export const portalRoutes = (
       element={<EnterGrades />}
     />
 
+    </Route>
+
+    <Route element={<ProtectedRoute role="student" />}>
     {/* STUDENT ROUTES */}
 
     <Route
@@ -55,6 +60,7 @@ export const portalRoutes = (
         path="schedule"
         element={<Schedule />}
       />
+    </Route>
     </Route>
   </>
 );

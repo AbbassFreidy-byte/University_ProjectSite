@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import InstructorLayout from "./InstructorLayout";
 
-const API = "http://localhost:5000/api";
+import { apiFetch } from "../../api";
 
 export default function InstructorDashboardGrades() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${API}/summary`)
+    apiFetch(`/summary`)
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then(setData)
       .catch(() => setError("Cannot reach the server."));

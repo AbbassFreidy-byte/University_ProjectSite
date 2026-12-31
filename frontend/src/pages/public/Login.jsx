@@ -1,15 +1,29 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API } from "../../api";
 import "./styles/Auth.css";
 
 export default function Login() {
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TEMPORARY: the backend will check the password and return the role
-    const role = new FormData(e.currentTarget).get("role");
-    localStorage.setItem("role", role);
-    navigate(`/${role}`);
+    const body = Object.fromEntries(new FormData(e.currentTarget));
+    try {
+      const res = await fetch(`${API}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) return setMessage(data.error);
+      ["token", "role", "name"].forEach((key) => localStorage.setItem(key, data[key]));
+      navigate(`/${data.role}`);
+    } catch {
+      setMessage("Cannot reach the server.");
+    }
   };
 
   return (
@@ -27,16 +41,10 @@ export default function Login() {
             Password
             <input type="password" name="password" autoComplete="current-password" required />
           </label>
-          <label>
-            Role (temporary)
-            <select name="role">
-              <option value="student">Student</option>
-              <option value="instructor">Instructor</option>
-              <option value="admin">Admin</option>
-            </select>
-          </label>
           <button type="submit">Log in</button>
         </form>
+
+        {message && <p role="status" className="auth__message">{message}</p>}
 
         <p>
           New here? <Link to="/signup">Create an account</Link>

@@ -13,3 +13,10 @@ CREATE TABLE IF NOT EXISTS enrollments (
 INSERT IGNORE INTO classes VALUES ('CS101','Programming I','Mon 09:00'), ('CS201','Data Structures','Tue 11:00'), ('CS305','Databases','Thu 14:00');
 INSERT IGNORE INTO students VALUES (1,'Sara Haddad'), (2,'Omar Khalil'), (3,'Lina Nassar');
 INSERT IGNORE INTO enrollments (student_id, class_code) VALUES (1,'CS101'),(2,'CS101'),(3,'CS101'),(1,'CS201'),(2,'CS201'),(3,'CS305');
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password_hash VARCHAR(100) NOT NULL,
+  role ENUM('student','instructor','admin') NOT NULL DEFAULT 'student'
+);

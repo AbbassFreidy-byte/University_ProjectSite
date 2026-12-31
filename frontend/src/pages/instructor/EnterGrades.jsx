@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import InstructorLayout from "./InstructorLayout";
 
-const API = "http://localhost:5000/api";
-const getJson = (url) => fetch(url).then((res) => (res.ok ? res.json() : Promise.reject()));
+import { apiFetch } from "../../api";
+const getJson = (url) => apiFetch(url).then((res) => (res.ok ? res.json() : Promise.reject()));
 
 export default function EnterGrades() {
   const [classes, setClasses] = useState([]);
@@ -12,7 +12,7 @@ export default function EnterGrades() {
 
   // load the class list once
   useEffect(() => {
-    getJson(`${API}/classes`)
+    getJson(`/classes`)
       .then((rows) => {
         setClasses(rows);
         if (rows.length) setCode(rows[0].code);
@@ -26,7 +26,7 @@ export default function EnterGrades() {
     let current = true;
     setStudents([]);
     setMessage("");
-    getJson(`${API}/classes/${code}/students`)
+    getJson(`/classes/${code}/students`)
       .then((rows) => current && setStudents(rows))
       .catch(() => current && setMessage("Cannot load students."));
     return () => { current = false; };
@@ -41,7 +41,7 @@ export default function EnterGrades() {
   async function save(e) {
     e.preventDefault();
     try {
-      const res = await fetch(`${API}/classes/${code}/grades`, {
+      const res = await apiFetch(`/classes/${code}/grades`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ grades: students }),

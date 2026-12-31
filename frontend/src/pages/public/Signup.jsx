@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { API } from "../../api";
 import "./styles/Auth.css";
 
 export default function Signup() {
   const [message, setMessage] = useState("");
 
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
 
@@ -13,9 +16,17 @@ export default function Signup() {
       setMessage("The passwords don’t match.");
       return;
     }
-    // TODO: send name, email and password to the Node.js backend.
-    // The server gives every new account the "student" role.
-    setMessage("Sign up isn’t connected to the server yet.");
+    try {
+      const res = await fetch(`${API}/auth/signup`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(data)),
+      });
+      if (!res.ok) return setMessage((await res.json()).error);
+      navigate("/login");
+    } catch {
+      setMessage("Cannot reach the server.");
+    }
   };
 
   return (

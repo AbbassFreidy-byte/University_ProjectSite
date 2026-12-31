@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 
-// Temporary check for building the frontend. It is NOT security:
-// the backend must verify the user's role on every request.
+// Only hides pages. The real security check is done by the backend.
 export default function ProtectedRoute({ role }) {
-  return localStorage.getItem("role") === role ? <Outlet /> : <Navigate to="/login" replace />;
+  const allowed = localStorage.getItem("token") && localStorage.getItem("role") === role;
+  return allowed ? <Outlet /> : <Navigate to="/login" replace />;
 }
