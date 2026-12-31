@@ -39,7 +39,7 @@ export default function EnterGrades() {
             <table>
               <thead><tr><th>Student</th><th>{exam} grade (0-100)</th></tr></thead>
               <tbody>
-                {data.students.map((s) => {
+                {data.students.filter((s) => s.course_code === course).map((s) => {
                   const saved = data.grades.find((g) => g.student_id === s.id && g.course_code === course && g.exam === exam);
                   return (
                     <tr key={`${s.id}-${course}-${exam}`}>
@@ -57,7 +57,7 @@ export default function EnterGrades() {
               </tbody>
             </table>
           </div>
-          {!data.students.length && <p>No accepted students in {data.major} yet.</p>}
+          {!data.students.some((s) => s.course_code === course) && <p>No students registered in this course yet.</p>}
           <p role="status">{message}</p>
         </>
       )}

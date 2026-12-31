@@ -3,6 +3,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { z } = require("zod");
 const db = require("./db");
+const { needed, upload, discard } = require("./upload");
 const majors = require("./majors");
 
 const email = z.string().trim().toLowerCase().pipe(z.email().max(150));
@@ -18,18 +19,37 @@ const loginSchema = z.object({ email, password: z.string().min(1).max(72) });
 const router = express.Router();
 
 // Express 5 passes errors from async handlers to the error handler in server.js
-router.post("/signup", async (req, res) => {
+router.post("/signup", upload, async (req, res) => {
   const input = signupSchema.safeParse(req.body);
   if (!input.success) {
+    discard(req);
     return res.status(400).json({ error: "Enter a name, a valid email, a major and a password of 8 to 72 characters." });
   }
   const { name, email, password, major, role } = input.data;
+  const files = needed[role].map((kind) => [kind, req.files?.[kind]?.[0]]);
+  if (files.some(([, file]) => !file)) {
+    discard(req);
+    return res.status(400).json({ error: "Upload every document as a PDF, JPG or PNG under 5 MB." });
+  }
   const hash = await bcrypt.hash(password, 10);
+  const connection = await db.getConnection();
   try {
-    await db.query("INSERT INTO users (name, email, password_hash, major, role) VALUES (?, ?, ?, ?, ?)", [name, email, hash, major, role]);
+    await connection.beginTransaction();
+    const [user] = await connection.query(
+      "INSERT INTO users (name, email, password_hash, major, role) VALUES (?, ?, ?, ?, ?)", [name, email, hash, major, role]
+    );
+    for (const [kind, file] of files) {
+      await connection.query("INSERT INTO documents (user_id, kind, file, type) VALUES (?, ?, ?, ?)",
+        [user.insertId, kind, file.filename, file.mimetype]);
+    }
+    await connection.commit();
   } catch (error) {
+    await connection.rollback();
+    discard(req);
     if (error.code === "ER_DUP_ENTRY") return res.status(409).json({ error: "That email is already registered." });
     throw error;
+  } finally {
+    connection.release();
   }
   res.status(201).json({ success: true });
 });

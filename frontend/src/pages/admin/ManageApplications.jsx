@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import openDocument from "../../openDocument";
 import { apiFetch } from "../../api";
 import "./styles/Admin.css";
 
@@ -47,11 +48,17 @@ export default function ManageApplications() {
         <button onClick={clearDecided}>Clear accepted and rejected</button>
         <div className="admin-scroll">
           <table>
-            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Major</th><th>Status</th><th>Action</th></tr></thead>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Major</th><th>Documents</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id}>
                   <td>{r.name}</td><td>{r.email}</td><td>{r.role}</td><td>{r.major}</td>
+                  <td>
+                    {r.documents?.split(",").map((d) => {
+                      const [id, kind] = d.split(":");
+                      return <button key={id} onClick={() => openDocument(id)}>{kind}</button>;
+                    })}
+                  </td>
                   <td className={r.status.toLowerCase()}>{r.status}</td>
                   <td>
                     {r.status === "Pending" && (

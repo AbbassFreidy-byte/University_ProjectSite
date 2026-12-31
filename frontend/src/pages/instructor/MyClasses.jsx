@@ -9,9 +9,9 @@ export default function MyClasses() {
       {error && <p>{error}</p>}
       <div className="ins-table">
         <table>
-          <thead><tr><th>Code</th><th>Course</th><th>Students</th></tr></thead>
+          <thead><tr><th>Code</th><th>Course</th><th>Time</th><th>Students</th></tr></thead>
           <tbody>
-            {data?.courses.map((c) => <tr key={c.code}><td>{c.code}</td><td>{c.name}</td><td>{data.students.length}</td></tr>)}
+            {data?.courses.map((c) => <tr key={c.code}><td>{c.code}</td><td>{c.name}</td><td>{c.day} {c.start}-{c.end}</td><td>{data.students.filter((s) => s.course_code === c.code).length}</td></tr>)}
           </tbody>
         </table>
       </div>

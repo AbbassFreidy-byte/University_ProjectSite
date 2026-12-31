@@ -94,3 +94,24 @@ INSERT IGNORE INTO courses VALUES
 ('SR102','Statistics','Social Research',3),
 ('SR103','Sociology','Social Research',3),
 ('SR104','Fieldwork','Social Research',3);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+CREATE TABLE IF NOT EXISTS schedule (
+  course_code VARCHAR(10) PRIMARY KEY, day VARCHAR(10) NOT NULL, start TIME NOT NULL, end TIME NOT NULL,
+  FOREIGN KEY (course_code) REFERENCES courses(code) ON DELETE CASCADE
+);
+INSERT IGNORE INTO schedule
+  SELECT code,
+    CASE RIGHT(code,1) WHEN '3' THEN 'Tuesday' WHEN '4' THEN 'Wednesday' ELSE 'Monday' END,
+    CASE RIGHT(code,1) WHEN '3' THEN '11:00' WHEN '4' THEN '14:00' ELSE '09:00' END,
+    CASE RIGHT(code,1) WHEN '3' THEN '12:15' WHEN '4' THEN '15:15' ELSE '10:15' END
+  FROM courses;
+CREATE TABLE IF NOT EXISTS registrations (
+  student_id INT NOT NULL, course_code VARCHAR(10) NOT NULL, PRIMARY KEY (student_id, course_code),
+  FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (course_code) REFERENCES courses(code)
+);
+CREATE TABLE IF NOT EXISTS documents (
+  id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, kind VARCHAR(30) NOT NULL,
+  file VARCHAR(64) NOT NULL, type VARCHAR(40) NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
