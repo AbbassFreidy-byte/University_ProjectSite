@@ -30,7 +30,7 @@ export default function EnterGrades() {
       {data && (
         <>
           <select aria-label="Course" value={course} onChange={(e) => { setPicked(e.target.value); setMessage(""); }}>
-            {data.courses.map((c) => <option key={c.code} value={c.code}>{c.code} - {c.name}</option>)}
+            {[...new Map(data.courses.map((c) => [c.code, c])).values()].map((c) => <option key={c.code} value={c.code}>{c.code} - {c.name}</option>)}
           </select>{" "}
           <select aria-label="Exam type" value={exam} onChange={(e) => { setExam(e.target.value); setMessage(""); }}>
             {exams.map((x) => <option key={x}>{x}</option>)}

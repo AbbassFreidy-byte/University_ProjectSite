@@ -21,6 +21,19 @@ export default function Grades() {
           </tbody>
         </table>
       </div>
+      {data?.past.length > 0 && (
+        <>
+          <h2>Previous semesters</h2>
+          <div className="portal__scroll">
+            <table>
+              <thead><tr><th>Course</th><th>Total</th><th>Result</th></tr></thead>
+              <tbody>
+                {data.past.map((c) => <tr key={c.code}><td>{c.name}</td><td>{c.total}</td><td>{c.total >= 60 ? "Passed" : "Failed"}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
     </>
   );
 }

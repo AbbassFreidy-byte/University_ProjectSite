@@ -115,3 +115,28 @@ CREATE TABLE IF NOT EXISTS documents (
   file VARCHAR(64) NOT NULL, type VARCHAR(40) NOT NULL,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+-- Two language electives, two sections per course, semester results
+INSERT IGNORE INTO courses VALUES ('LANG101','English Communication','Languages',3), ('LANG102','French Language','Languages',3);
+INSERT IGNORE INTO schedule VALUES ('LANG101','Tuesday','14:00','15:15'), ('LANG102','Wednesday','11:00','12:15');
+CREATE TABLE IF NOT EXISTS sections (
+  course_code VARCHAR(10) NOT NULL, section INT NOT NULL, day VARCHAR(10) NOT NULL, start TIME NOT NULL, end TIME NOT NULL,
+  PRIMARY KEY (course_code, section), FOREIGN KEY (course_code) REFERENCES courses(code) ON DELETE CASCADE
+);
+INSERT IGNORE INTO sections (course_code, section, day, start, end)
+  SELECT * FROM (
+    SELECT course_code, 1, day, start, end FROM schedule
+    UNION ALL
+    SELECT course_code, 2,
+      IF(RIGHT(course_code,1) IN ('1','2'), 'Thursday', 'Friday'),
+      IF(RIGHT(course_code,1) IN ('1','3'), '09:00', '11:00'),
+      IF(RIGHT(course_code,1) IN ('1','3'), '10:15', '12:15') FROM schedule
+  ) AS seed
+  WHERE course_code NOT IN (SELECT course_code FROM sections);
+ALTER TABLE sections ADD COLUMN IF NOT EXISTS instructor_id INT NULL;
+ALTER TABLE registrations ADD COLUMN IF NOT EXISTS section INT NOT NULL DEFAULT 1;
+CREATE TABLE IF NOT EXISTS results (
+  student_id INT NOT NULL, course_code VARCHAR(10) NOT NULL, total INT NOT NULL,
+  PRIMARY KEY (student_id, course_code),
+  FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (course_code) REFERENCES courses(code)
+);

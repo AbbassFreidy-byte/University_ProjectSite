@@ -22,7 +22,7 @@ export default function ManageCourses() {
   }
   const save = (e) => {
     e.preventDefault();
-    send(editing ? `/courses/${form.code}` : "/courses", editing ? "PUT" : "POST", form);
+    send(editing ? `/courses/${form.code}/${form.section}` : "/courses", editing ? "PUT" : "POST", form);
   };
   const rows = (data || []).filter((c) => `${c.code} ${c.name} ${c.major}`.toLowerCase().includes(search.toLowerCase()));
 
@@ -49,14 +49,15 @@ export default function ManageCourses() {
         <input aria-label="Search" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
         <div className="admin-scroll">
           <table>
-            <thead><tr><th>Code</th><th>Name</th><th>Major</th><th>Time</th><th>Action</th></tr></thead>
+            <thead><tr><th>Code</th><th>Name</th><th>Major</th><th>Section</th><th>Time</th><th>Instructor</th><th>Action</th></tr></thead>
             <tbody>
               {rows.map((c) => (
-                <tr key={c.code}>
-                  <td>{c.code}</td><td>{c.name}</td><td>{c.major}</td><td>{c.day} {c.start}-{c.end}</td>
+                <tr key={`${c.code}-${c.section}`}>
+                  <td>{c.code}</td><td>{c.name}</td><td>{c.major}</td><td>{c.section}</td><td>{c.day} {c.start}-{c.end}</td><td>{c.instructor}</td>
                   <td>
                     <button onClick={() => { setForm({ ...empty, ...c }); setEditing(true); window.scrollTo(0, 0); }}>Edit</button>{" "}
-                    <button className="danger" onClick={() => window.confirm(`Delete ${c.name}?`) && send(`/courses/${c.code}`, "DELETE")}>Delete</button>
+                    <button onClick={() => { setForm({ ...empty, code: c.code, name: c.name, major: c.major }); setEditing(false); window.scrollTo(0, 0); }}>Add section</button>{" "}
+                    <button className="danger" onClick={() => window.confirm(`Delete ${c.name}, section ${c.section}?`) && send(`/courses/${c.code}/${c.section}`, "DELETE")}>Delete</button>
                   </td>
                 </tr>
               ))}
