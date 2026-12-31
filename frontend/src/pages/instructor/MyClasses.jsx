@@ -1,29 +1,36 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "./styles/MyClasses.css";
+import InstructorLayout from "./InstructorLayout";
 
-const classes = [
-  ["CS101", "Programming I", 32, "Mon 09:00"],
-  ["CS201", "Data Structures", 27, "Tue 11:00"],
-  ["CS305", "Databases", 24, "Thu 14:00"],
-];
-
-
+const API = "http://localhost:5000/api";
 
 export default function MyClasses() {
+  const [classes, setClasses] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch(`${API}/classes`)
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then(setClasses)
+      .catch(() => setError("Cannot reach the server."));
+  }, []);
+
   return (
-    <div className="in-classes">
-      <h1>My classes</h1>
-      <div className="scroll">
+    <InstructorLayout title="My classes">
+      {error && <p>{error}</p>}
+      <div className="ins-table">
         <table>
           <thead><tr><th>Code</th><th>Class</th><th>Students</th><th>Time</th></tr></thead>
           <tbody>
-            {classes.map((r) => (
-              <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>
+            {classes.map((c) => (
+              <tr key={c.code}>
+                <td>{c.code}</td><td>{c.name}</td><td>{c.students}</td><td>{c.time}</td>
+              </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p><Link to="/instructor/grades">Enter grades →</Link></p>
-    </div>
+    </InstructorLayout>
   );
 }

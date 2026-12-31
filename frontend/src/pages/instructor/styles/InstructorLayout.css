@@ -1,0 +1,29 @@
+.ins { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; background: #0b1120; color: #e2e8f0; font-family: Inter, system-ui, sans-serif; }
+.ins * { box-sizing: border-box; }
+.ins-side { display: flex; flex-direction: column; gap: 8px; padding: 36px 16px; background: #121929; border-right: 1px solid #2b3547; }
+.ins-side h2 { margin: 0 0 12px; font-size: 17px; color: #fff; }
+.ins-side a { padding: 15px 18px; border-radius: 10px; color: #cbd5e1; font-weight: 600; font-size: 15px; text-decoration: none; }
+.ins-side a:hover { background: #1e293b; color: #fff; }
+.ins-side a.active { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; }
+.ins-side a.ins-logout { margin-top: auto; background: #1f1a29; border: 1px solid #3f2333; color: #fb7185; }
+.ins-main { padding: 48px 4vw; min-width: 0; }
+.ins-main h1 { margin: 0 0 40px; font-size: 42px; font-weight: 800; letter-spacing: -0.04em; color: #fff; }
+.ins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; }
+.ins-card { position: relative; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 30px; }
+.ins-card::before { content: ""; position: absolute; top: -1px; left: 30px; right: 30px; height: 4px; background: linear-gradient(90deg, #6366f1, #38bdf8); }
+.ins-card span { color: #a5b4fc; font-weight: 600; font-size: 14px; }
+.ins-card strong { display: block; margin: 22px 0 36px; font-size: 38px; color: #fff; }
+.ins-main a { color: #a5b4fc; font-weight: 600; text-decoration: none; }
+.ins-table { overflow-x: auto; border: 1px solid #334155; border-radius: 16px; background: #1e293b; }
+.ins table { width: 100%; border-collapse: collapse; }
+.ins th, .ins td { text-align: left; padding: 24px; border-bottom: 1px solid #334155; font-size: 15px; }
+.ins th { background: #28344a; color: #a5b4fc; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+.ins tbody tr:hover { background: #2a3750; }
+.ins tbody tr:last-child td { border-bottom: 0; }
+.ins select, .ins input { padding: 12px 14px; background: #121929; color: #fff; border: 1px solid #334155; border-radius: 10px; font: inherit; }
+.ins select { margin-bottom: 24px; }
+.ins button { margin-top: 24px; padding: 14px 30px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; font-weight: 700; cursor: pointer; }
+@media (max-width: 800px) {
+  .ins { grid-template-columns: 1fr; }
+  .ins-side a.ins-logout { margin-top: 0; }
+}
